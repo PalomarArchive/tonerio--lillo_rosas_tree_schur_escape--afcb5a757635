@@ -1,0 +1,259 @@
+version: "v0.4"
+
+project:
+  name: "Schur tests for the record function of a rooted forest"
+  description: >-
+    A rooted tree of order 25 has a strictly positive Schur coefficient at
+    every partition of Durfee size at most two but a negative coefficient
+    at (3^4,2^3,1^7). Both the negative value and the sharp minimum on the
+    test window are proved. We classify Schur positivity for all brooms,
+    prove an obstruction for an arbitrary disconnected forest under a long
+    stem, and classify how many isolated vertices repair a broom with a
+    two-vertex stem. The proofs use vertex pruning on unordered multisets,
+    a hook determinant, and a derived border-strip recurrence.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.RT]
+  msc2020: ["05E05", "05C05", "20C30"]
+
+sources:
+  - title: "Schur tests for the record function of a rooted forest"
+    type: original-proof
+    authors: [tonerio]
+    location: "README.md, PROOF.md, Solution.lean and Record/"
+    relationship: other
+    note: >-
+      This project presents the order-25 example, the sharp bounds, the
+      broom and padding classifications, and the long-stem obstruction.
+      The project used restricted Schur tests to study
+      the order-four and order-25 examples. Calculations on specialized
+      power sums and a recurrence on diagrams guided the proofs for the
+      examples, brooms and stems. Record/ derives the coefficients and
+      recurrence from the pruning law. The proofs use no search output.
+      The search for prior work on 15 December 2026 covered the
+      cited preprint, arXiv and OpenAlex searches combining record symmetric
+      functions, rooted forests, bonsai trees and Schur positivity, public
+      GitHub repository and issue searches for the topic and identifier,
+      the authors' code repository and the related formalization below.
+      Novelty remains unknown. We make no priority claim.
+    license: Apache-2.0
+    author_endorsement: participated
+  - title: "Record partitions determine rooted forests: a Hopf-algebraic approach"
+    authors: ["Adrián Lillo", "Mercedes Rosas"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.18870v1"
+    location: "11 December 2026, §§2–3 and 6, Final comments (c)"
+    relationship: background
+    note: >-
+      Source of the question, record law, pruning identity, multiplicativity,
+      path example and small-order counts. The authors also credit an earlier
+      collaboration with E. Bagno and D. Garber on the positivity question.
+      They did not assert that either of the two windows suffices. The
+      characterization for general forests is not claimed here.
+    license: CC-BY-NC-ND-4.0
+    author_endorsement: not-contacted
+  - title: "Symmetric Functions and Hall Polynomials"
+    authors: ["I. G. Macdonald"]
+    type: book
+    location: "Second edition, Oxford University Press, 1995, Chapter I, sections 2–5 and 7"
+    relationship: background
+    note: >-
+      Standard symmetric-function conventions: Frobenius characteristic,
+      Hall pairing, Jacobi–Trudi and Giambelli determinants, Pieri and
+      Murnaghan–Nakayama. The character is defined by the determinant
+      formula, not by importing a representation-theory construction.
+    author_endorsement: not-contacted
+  - title: 'Computations for "Record partitions determine rooted forests"'
+    id: "https://github.com/adrianlillo/record_symmetric_function/tree/066c328ecc7da37e12d8de4ce58392b403ea85a4"
+    type: software
+    license: MIT
+    relationship: background
+    note: >-
+      Computational context for the record invariant and cumulant hooks. The search
+      for trees passing restricted Schur sign tests is a separate calculation.
+      No code or data from this repository is required.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/SohaibAli9/math-research/tree/5d91c168d54ad5cb1f34eacf046223ca4a37c53f/lean/Bonsai69"
+    relationship: independent
+    note: >-
+      At the cited revision, Spec.lean defines expectedBonsaiCount and
+      Main.lean states disprove_lillo_rosas_conj_6_9 about reconstruction
+      from first moments. This project studies Schur signs of the full
+      commutative law. It imports no code and uses no result from that
+      development. We make no assessment of its proof.
+
+status:
+  scope: >-
+    All compared statements are proved in Lean. The challenge contains
+    26 statement placeholders and no omitted definitions. Graph enumeration
+    through order 26, uniqueness or minimality at order 25, the full
+    order-25 spectrum count, and the order-ten counts are external
+    computational context only. There is no general classification claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Bonsai.pruning_recursion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.integral_law
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.power_sum_recursion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.character_class
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.connected_tree
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.window_sizes
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.second_part
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.durfee_two
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.sharp_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.negative_coefficient
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.escape
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.hook_calibration
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.border_strip
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.path_spectrum
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.broom_criterion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.broom_obstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.broom_window
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.stem_support
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.long_stem
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.height_invariant
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.multiplicative
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.isolated_vertex
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.small_forests
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.repaired_fork
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.padding_criterion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.persistent_hook
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Human-directed AI assistance covered mathematical exploration,
+        Rust and Python searches for examples, and the development of
+        arguments for brooms and long stems. The listed model identifies
+        the Lean formalization stage. Given the paper, examples, arguments
+        and search results, the agent developed the determinant proof,
+        proved the all-order results in Lean, wrote exact Python checks,
+        ran local verification and mutation tests, and prepared the
+        documentation and package.
+  notes: >-
+    Ordinary Lean kernel reduction is used for the finite inequalities.
+    Neither code generation nor external arithmetic supplies proof facts.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    In addition to the development checks, a separate agent reviewed the
+    definitions and statements, tested explicit labelings, recomputed the
+    full order-25 spectrum by Jacobi–Trudi and repeated local multi-kernel
+    verification. Local Comparator runs used the no-sandbox option.
+    No hosted verification, independent human review or source-author
+    endorsement is asserted.

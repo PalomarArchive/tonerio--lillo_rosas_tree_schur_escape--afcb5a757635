@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Bonsai.pruning_recursion",
+    "Bonsai.integral_law",
+    "Bonsai.power_sum_recursion",
+    "Bonsai.character_class",
+    "Bonsai.connected_tree",
+    "Bonsai.window_sizes",
+    "Bonsai.second_part",
+    "Bonsai.durfee_two",
+    "Bonsai.sharp_bound",
+    "Bonsai.negative_coefficient",
+    "Bonsai.escape",
+    "Bonsai.hook_calibration",
+    "Bonsai.border_strip",
+    "Bonsai.path_spectrum",
+    "Bonsai.broom_criterion",
+    "Bonsai.broom_obstruction",
+    "Bonsai.broom_window",
+    "Bonsai.stem_support",
+    "Bonsai.long_stem",
+    "Bonsai.height_invariant",
+    "Bonsai.multiplicative",
+    "Bonsai.isolated_vertex",
+    "Bonsai.small_forests",
+    "Bonsai.repaired_fork",
+    "Bonsai.padding_criterion",
+    "Bonsai.persistent_hook"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
