@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Data.Multiset.Bind
+public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
 # The commutative record function and its Schur coefficients
@@ -124,4 +125,64 @@ def outside : List ℕ := List.replicate 4 3 ++ List.replicate 3 2 ++ List.repli
 
 def T4 : Forest 6 := root (root (2 • leaf 3))
 
+/-- Adjoin a stem of `m` vertices above the forest. -/
+def plant {h : ℕ} : (m : ℕ) → Forest h → Forest (h+m)
+  | 0, F => F
+  | m+1, F => root (plant m F)
+
+namespace Alphabet
+
+/-- Raise the height bound by k without adding vertices. -/
+def widen {h : ℕ} (F : Forest h) : (k : ℕ) → Forest (h+k)
+  | 0 => F
+  | k+1 => liftHeight (widen F k)
+
+end Alphabet
+
+noncomputable section
+/-- At each cut reinstate `(N-1)!/(N-k)!` permutations of unused labels.
+This works for all cuts, not just those in a particular example. -/
+def words : ℕ → Forest h → Multiset (List ℕ)
+  | 0, _ => {[]}
+  | n+1, F => (cuts F).bind fun q =>
+    let m := n - (q.1 - 1)
+    (n.factorial / m.factorial) • (words m q.2).map (q.1 :: ·)
+termination_by n _ => n
+end
+
+/-! The two polynomial presentations have separate generators. In both rings
+the variable indexed by zero is unused. -/
+noncomputable section
+namespace JT
+open MvPolynomial Finset
+
+abbrev Sym := MvPolynomial ℕ ℚ
+
+def H (n : ℕ) : Sym := if n = 0 then 1 else X n
+
+def part (f : ℕ → Sym) (n x : ℕ) := if x ≤ n then f (n-x) else 0
+
+/-- Coefficients of the reciprocal of the complete generating series. -/
+def E : ℕ → Sym
+  | 0 => 1
+  | n+1 => -∑ i ∈ range (n+1), H (i+1) * E (n-i)
+termination_by n => n
+
+end JT
+
+namespace JacobiTrudi
+
+/-- The ring of symmetric functions over `ℚ` in the power-sum basis `p_k = MvPolynomial.X k`. -/
+abbrev SymPoly := MvPolynomial ℕ ℚ
+
+/-- Complete homogeneous symmetric polynomial `h_n` in power sums via Newton's recurrence
+`n h_n = ∑_{k=1}^n p_k h_{n-k}`. -/
+def hNat : ℕ → SymPoly
+  | 0 => 1
+  | m + 1 =>
+    (((m + 1 : ℕ) : ℚ)⁻¹) •
+      ∑ k : Fin (m + 1), MvPolynomial.X (k.val + 1) * hNat (m - k.val)
+
+end JacobiTrudi
+end
 end Bonsai

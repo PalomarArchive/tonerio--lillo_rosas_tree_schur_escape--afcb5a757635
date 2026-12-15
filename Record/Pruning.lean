@@ -107,15 +107,6 @@ theorem prune (F : Forest h) (hF : 0 < size F) (f : List ℕ → ℚ) :
     have := (cut_spec F).2 q hq
     rw [show n - (q.1 - 1) = size q.2 by omega]
 
-/-- At each cut reinstate `(N-1)!/(N-k)!` permutations of unused labels.
-This works for all cuts, not just those in a particular example. -/
-def words : ℕ → Forest h → Multiset (List ℕ)
-  | 0, _ => {[]}
-  | n+1, F => (cuts F).bind fun q =>
-    let m := n - (q.1 - 1)
-    (n.factorial / m.factorial) • (words m q.2).map (q.1 :: ·)
-termination_by n _ => n
-
 theorem scale_words (n : ℕ) (F : Forest h) (f : List ℕ → ℚ) :
     ((words n F).map f).sum = n.factorial * law n F f := by
   induction n using Nat.strong_induction_on generalizing F f with

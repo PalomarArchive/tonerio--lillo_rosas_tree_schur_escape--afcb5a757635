@@ -183,4 +183,120 @@ theorem persistent_hook (t k r : ℕ) (odd : Odd k) (hk : 3 ≤ k) :
     ¬ SchurPositive (pad (broom (t+2) k) r) := by
   exact ⟨Brooms.permanent t k r odd hk, Brooms.permanent_bad t k r odd hk⟩
 
+
+open Literal JT Alphabet Finset
+variable {V : Type} [LinearOrder V] [Fintype V] {a : V → V → Prop} {h : ℕ} {F : Forest h}
+
+/-- Every finite forest order admits an unordered realization. -/
+theorem all_vertex_orders (o : Realizes.OrderSpec a univ) :
+    ∃ G : Forest (Fintype.card V), Realizes a univ G ∧ (Positive a ↔ SchurPositive G) := by
+  exact JT.all_vertex_orders o
+
+/-- Every realization gives the full ordered distribution under uniform bijections. -/
+theorem edge_expectation (M : Realizes a univ F) (f : List ℕ → ℚ) :
+    R F f = (∑ L : Equiv.Perm V, f (edgeWord a univ L)) / (size F).factorial := by
+  exact Literal.edge_expectation M f
+
+/-- The literal and recursive sign tests agree on every realization. -/
+theorem literal_iff (M : Realizes a univ F) : Positive a ↔ SchurPositive F := by
+  exact JT.literal_iff M
+
+/-- The finite index contains exactly the partitions. -/
+theorem diagram_index (n : ℕ) (l : List ℕ) : l ∈ diagrams n ↔ PartitionOf n l := by
+  exact JT.mem_diagrams
+
+/-- Full expansion in row determinants over the free complete generators. -/
+theorem record_expansion (G : Forest h) :
+    record G = ∑ l ∈ diagrams (size G), MvPolynomial.C (schur G l) * schurPoly l := by
+  exact JT.record_expansion G
+
+/-- Uniqueness on partitions of the correct weight. -/
+theorem record_unique (G : Forest h) (f : List ℕ → ℚ)
+    (e : record G = ∑ l ∈ diagrams (size G), MvPolynomial.C (f l) * schurPoly l)
+    {l : List ℕ} (p : PartitionOf (size G) l) : schur G l = f l := by
+  exact JT.record_unique G f e p
+
+/-- Both universal directions and a labeling space for each multiset forest. -/
+theorem dictionary (G : Forest h) :
+    (∀ {U : Type} [LinearOrder U] [Fintype U] {b : U → U → Prop}, Realizes.OrderSpec b univ →
+      ∃ D : Forest (Fintype.card U), Realizes b univ D ∧ (Positive b ↔ SchurPositive D)) ∧
+    (∀ {U : Type} [LinearOrder U] [Fintype U] {b : U → U → Prop} {j : ℕ} {D : Forest j},
+      Realizes b univ D → (Positive b ↔ SchurPositive D)) ∧
+    ∃ b : Fin (size G) → Fin (size G) → Prop, Realizes b univ G ∧ Realizes.OrderSpec b univ ∧
+      (∀ f : List ℕ → ℚ, R G f =
+        (∑ L : Equiv.Perm (Fin (size G)), f (edgeWord b univ L)) / (size G).factorial) ∧
+      (fromLabels b = ∑ l ∈ diagrams (size G), MvPolynomial.C (schur G l) * schurPoly l) ∧
+      (∀ c : List ℕ → ℚ, fromLabels b = ∑ l ∈ diagrams (size G), MvPolynomial.C (c l) * schurPoly l →
+        ∀ l, PartitionOf (size G) l → c l = schur G l) ∧ (Positive b ↔ SchurPositive G) := by
+  exact ⟨fun o => JT.all_vertex_orders o, fun M => JT.literal_iff M,
+    realization_dictionary G⟩
+
+open JacobiTrudi
+
+/-- Character formula in the independent power-sum presentation. -/
+theorem character_eq_jacobiTrudi {n : ℕ} {l : List ℕ} (p : PartitionOf n l)
+    (μ : List ℕ) (hμ : ∀ k ∈ μ, 0 < k) :
+    character l μ = hallInner (pWord μ) (jacobiTrudiPoly l l.length) := by
+  exact JacobiTrudi.character_eq_jacobiTrudi p μ hμ
+
+/-- Hall pairing against the determinant with any admissible padding. -/
+theorem schur_eq_hallInner_jacobiTrudi (G : Forest h) (l : List ℕ) (hp : l.Pairwise (· ≥ ·))
+    (N : ℕ) (hN : column l 0 ≤ N) :
+    schur G l = hallInner (recordSym G) (jacobiTrudiPoly l N) := by
+  exact JacobiTrudi.schur_eq_hallInner_jacobiTrudi G l hp N hN
+
+/-- The order is L+8. The case L=17 is T25. -/
+def branchTree (L : ℕ) : Forest 6 := root (L • leaf 4 + root (2 • leaf 3 + path 4))
+
+/-- Every padding retains the bound, a narrow negative witness and the obstruction at all heights. -/
+theorem gap_forever (r : ℕ) :
+    size (pad T25 r) = 25+r ∧
+    (∀ l, PartitionOf (25+r) l → row l 2 ≤ 2 → 12517/10094700 ≤ schur (pad T25 r) l) ∧
+    (∃ l, PartitionOf (25+r) l ∧ 3 ≤ row l 2 ∧ row l 0 ≤ 4 ∧ schur (pad T25 r) l < 0) ∧
+    (∀ k, ∀ G : Forest (6+k), ¬SchurPositive (widen (pad T25 r) k + G)) := by
+  obtain ⟨win, neg⟩ := Face.gap_narrow r
+  refine ⟨(padded_gap r).1, win, neg, ?_⟩
+  intro k G
+  have e : widen (pad T25 r) k = widen T25 k + widen (r • leaf 5) k := by
+    clear G
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [widen, ih, lift_add, widen, widen]
+  rw [e, add_assoc (widen T25 k)]
+  exact (Alphabet.forest_blockers k _).1
+
+/-- An arbitrary partner, with no constraint on its Schur signs. -/
+theorem infinite_blockers (L k : ℕ) (hl : 0 < L) (G : Forest (6+k)) :
+    ¬SchurPositive (widen (branchTree L) k + G) := by
+  exact Four.infinite_blockers L k hl G
+
+/-- The same obstruction on every labeled realization. -/
+theorem permanent_family (L k : ℕ) (hl : 0 < L) (G : Forest (6+k))
+    (M : Realizes a univ (widen (branchTree L) k + G)) : ¬Positive a := by
+  exact permanent_realization L k hl G M
+
+/-- The negative coefficient can always be found in width at most four under isolated padding. -/
+theorem negative_four (L : ℕ) (hl : 0 < L) (r : ℕ) :
+    ∃ l, PartitionOf (L+8+r) l ∧ row l 0 ≤ 4 ∧ schur (pad (branchTree L) r) l < 0 := by
+  exact Face.negative_four L hl r
+
+/-- A negative first nonzero hook obstructs every disjoint union. -/
+theorem no_mask (G : Forest h) {i : ℕ} (hi : i < size F)
+    (low : ∀ j < i, HookProduct.coef F j = 0) (bad : HookProduct.coef F i < 0) :
+    ¬SchurPositive (F+G) := by
+  exact HookProduct.no_mask G hi low bad
+
+/-- One arm dominates the initial stem and the entire opposite branch. -/
+theorem long_arm_blocker (s r : ℕ) (A : Forest h) (B : Forest (h+r))
+    (gt : s+1+size (root B) ≤ r+1) (G : Forest ((h+r+1)+(s+1))) :
+    ¬SchurPositive (plant (s+1) (root (plant r A) + root B) + G) := by
+  exact Twig.long_arm_blocker s r A B gt G
+
+/-- The threshold L₀ is existential and can depend on d. -/
+theorem balanced_family (d : ℕ) (hd : 3 ≤ d) :
+    ∃ L₀ : ℕ, ∀ L ≥ L₀, ∀ k : ℕ, ∀ G : Forest (d+3+k),
+      ∀ {U : Type} [LinearOrder U] [Fintype U] {b : U → U → Prop},
+      Realizes b univ (widen (root (L • leaf (d+1) + Balanced.Ctree d)) k + G) → ¬Positive b := by
+  exact balanced_realization d hd
+
 end Bonsai

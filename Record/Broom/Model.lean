@@ -5,11 +5,6 @@ public import Record.Definitions
 @[expose] public section
 namespace Bonsai
 
-/-- Adjoin a stem of `m` vertices above the forest. -/
-def plant {h : ℕ} : (m : ℕ) → Forest h → Forest (h+m)
-  | 0, F => F
-  | m+1, F => root (plant m F)
-
 /-- A broom, counting the vertex bearing the leaves on the stem. -/
 def broom (m k : ℕ) : Forest (1+m) := plant m (k • leaf 0)
 

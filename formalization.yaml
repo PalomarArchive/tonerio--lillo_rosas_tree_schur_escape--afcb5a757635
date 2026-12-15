@@ -3,14 +3,13 @@ version: "v0.4"
 project:
   name: "Schur tests for the record function of a rooted forest"
   description: >-
-    A rooted tree of order 25 has a strictly positive Schur coefficient at
-    every partition of Durfee size at most two but a negative coefficient
-    at (3^4,2^3,1^7). Both the negative value and the sharp minimum on the
-    test window are proved. We classify Schur positivity for all brooms,
-    prove an obstruction for an arbitrary disconnected forest under a long
-    stem, and classify how many isolated vertices repair a broom with a
-    two-vertex stem. The proofs use vertex pruning on unordered multisets,
-    a hook determinant, and a derived border-strip recurrence.
+    A rooted tree of order 25 passes every Schur sign test of Durfee size
+    at most two. The same positive lower bound survives any number of
+    isolated vertices, yet a negative coefficient of width at most four
+    persists. We prove all-partner obstructions for an infinite family,
+    a leading hook criterion for failure, and a classification of brooms.
+    The proofs identify the pruning law with bijective vertex labelings
+    and derive the row Jacobi–Trudi formula in two polynomial presentations.
   authors: [tonerio]
   responsible_maintainers: [tonerio]
   license: Apache-2.0
@@ -20,55 +19,79 @@ classification:
   msc2020: ["05E05", "05C05", "20C30"]
 
 sources:
-  - title: "Schur tests for the record function of a rooted forest"
-    type: original-proof
-    authors: [tonerio]
-    location: "README.md, PROOF.md, Solution.lean and Record/"
-    relationship: other
-    note: >-
-      This project presents the order-25 example, the sharp bounds, the
-      broom and padding classifications, and the long-stem obstruction.
-      The project used restricted Schur tests to study
-      the order-four and order-25 examples. Calculations on specialized
-      power sums and a recurrence on diagrams guided the proofs for the
-      examples, brooms and stems. Record/ derives the coefficients and
-      recurrence from the pruning law. The proofs use no search output.
-      The search for prior work on 15 December 2026 covered the
-      cited preprint, arXiv and OpenAlex searches combining record symmetric
-      functions, rooted forests, bonsai trees and Schur positivity, public
-      GitHub repository and issue searches for the topic and identifier,
-      the authors' code repository and the related formalization below.
-      Novelty remains unknown. We make no priority claim.
-    license: Apache-2.0
-    author_endorsement: participated
   - title: "Record partitions determine rooted forests: a Hopf-algebraic approach"
     authors: ["Adrián Lillo", "Mercedes Rosas"]
     type: paper
     id: "https://arxiv.org/abs/2612.18870v1"
     location: "11 December 2026, §§2–3 and 6, Final comments (c)"
-    relationship: background
+    relationship: adapts
     note: >-
-      Source of the question, record law, pruning identity, multiplicativity,
-      path example and small-order counts. The authors also credit an earlier
-      collaboration with E. Bagno and D. Garber on the positivity question.
-      They did not assert that either of the two windows suffices. The
-      characterization for general forests is not claimed here.
+      Lillo and Rosas supply the record distribution, vertex pruning,
+      multiplicativity, path example, small-order positivity and the
+      characterization question in Final comments (c), where they credit
+      earlier work with E. Bagno and D. Garber. Bonsai.pruning_recursion,
+      Bonsai.integral_law, Bonsai.power_sum_recursion, Bonsai.height_invariant,
+      Bonsai.multiplicative, Bonsai.path_spectrum and Bonsai.small_forests
+      adapt the foundations and small-order facts to unordered multisets,
+      including the formal height index and normalization. Bonsai.edge_expectation
+      formalizes the connection from their edge cuts to pruning for every
+      ordered-word test. The preprint supplies the record side of the
+      vertex dictionary and polynomial formulas credited below. It did
+      not propose either restricted window as a sufficient test.
     license: CC-BY-NC-ND-4.0
     author_endorsement: not-contacted
+  - title: "Repository extensions: vertex dictionary, persistent Schur obstructions and broom classifications"
+    type: other
+    authors: [tonerio]
+    location: "README.md, PROOF.md, Solution.lean and Record/"
+    relationship: other
+    note: >-
+      This repository develops the realization and equivalence proofs
+      Bonsai.all_vertex_orders, Bonsai.literal_iff and Bonsai.dictionary
+      combining the paper's record law with the classical identities below.
+      Its order-25 tree and sharp restricted tests are Bonsai.connected_tree,
+      Bonsai.window_sizes, Bonsai.second_part, Bonsai.durfee_two,
+      Bonsai.sharp_bound, Bonsai.negative_coefficient and Bonsai.escape.
+      Bonsai.hook_calibration and Bonsai.repaired_fork give a four-vertex
+      test and repair. The all-order broom, stem and isolated-padding
+      results are Bonsai.broom_criterion, Bonsai.broom_obstruction,
+      Bonsai.broom_window, Bonsai.stem_support, Bonsai.long_stem,
+      Bonsai.padding_criterion and Bonsai.persistent_hook.
+      Bonsai.gap_forever proves the padded order-25 escape with a uniform
+      lower bound and arbitrary partners. Bonsai.infinite_blockers and
+      Bonsai.permanent_family prove the all-partner obstruction for every
+      positive leaf parameter in the specified family. Bonsai.negative_four
+      bounds the width of a negative shape under isolated padding.
+      Bonsai.no_mask, Bonsai.long_arm_blocker and Bonsai.balanced_family
+      treat the first nonzero hook, a long arm and a balanced core
+      respectively. The balanced threshold is existential.
+      Bounded searches on 15 December 2026 across the cited preprint,
+      arXiv, OpenAlex, public GitHub repositories and issues, the authors'
+      code and the related development below found no earlier presentation
+      of the order-25 example or broom and stem results. That search did
+      not establish novelty of the later extensions. We make no priority claim.
+    license: Apache-2.0
+    author_endorsement: participated
   - title: "Symmetric Functions and Hall Polynomials"
     authors: ["I. G. Macdonald"]
     type: book
     location: "Second edition, Oxford University Press, 1995, Chapter I, sections 2–5 and 7"
     relationship: background
     note: >-
-      Standard symmetric-function conventions: Frobenius characteristic,
-      Hall pairing, Jacobi–Trudi and Giambelli determinants, Pieri and
-      Murnaghan–Nakayama. The character is defined by the determinant
-      formula, not by importing a representation-theory construction.
+      Classical background for Bonsai.character_class, Bonsai.border_strip
+      (Murnaghan–Nakayama) and Bonsai.isolated_vertex (one-box Pieri).
+      Bonsai.diagram_index checks the partition index. Bonsai.record_expansion
+      and Bonsai.record_unique derive the row Jacobi–Trudi expansion and
+      uniqueness in the complete-generator MvPolynomial presentation.
+      Bonsai.character_eq_jacobiTrudi and Bonsai.schur_eq_hallInner_jacobiTrudi
+      independently derive the power-sum row Jacobi–Trudi pairing with
+      hallInner and the centralizer weight zWeight. The mathematical
+      identities are classical. Their Lean derivations and applications
+      to the cited paper's forest law are supplied here.
     author_endorsement: not-contacted
   - title: 'Computations for "Record partitions determine rooted forests"'
     id: "https://github.com/adrianlillo/record_symmetric_function/tree/066c328ecc7da37e12d8de4ce58392b403ea85a4"
-    type: software
+    type: other
     license: MIT
     relationship: background
     note: >-
@@ -89,11 +112,10 @@ related_formalizations:
 
 status:
   scope: >-
-    All compared statements are proved in Lean. The challenge contains
-    26 statement placeholders and no omitted definitions. Graph enumeration
-    through order 26, uniqueness or minimality at order 25, the full
-    order-25 spectrum count, and the order-ten counts are external
-    computational context only. There is no general classification claim.
+    All 42 selected statements have Lean proofs. Only the comparison
+    statements in Challenge.lean have placeholders. No definition has
+    a hole. The finite searches are external context. No minimality,
+    uniqueness of the example, or general classification is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
@@ -228,6 +250,86 @@ status:
       comparator_config: comparator.json
       sorry_count: 0
       axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.all_vertex_orders
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.edge_expectation
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.literal_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.diagram_index
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.record_expansion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.record_unique
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.dictionary
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.character_eq_jacobiTrudi
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.schur_eq_hallInner_jacobiTrudi
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.gap_forever
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.infinite_blockers
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.permanent_family
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.negative_four
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.no_mask
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.long_arm_blocker
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Bonsai.balanced_family
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
 
 automation:
   methods:
@@ -235,14 +337,23 @@ automation:
       framework: "OpenAI Codex"
       models: ["gpt-6.3-astra"]
       tool_setup: >-
-        Human-directed AI assistance covered mathematical exploration,
-        Rust and Python searches for examples, and the development of
-        arguments for brooms and long stems. The listed model identifies
-        the Lean formalization stage. Given the paper, examples, arguments
-        and search results, the agent developed the determinant proof,
-        proved the all-order results in Lean, wrote exact Python checks,
-        ran local verification and mutation tests, and prepared the
-        documentation and package.
+        Human-directed mathematical exploration, example searches in Rust
+        and Python, Lean proofs for the finite witness and broom and stem
+        results, independent computational checks, module integration,
+        statement design, source attribution and local verification.
+    - method: agent
+      framework: "pi"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Human-directed Lean development of finite vertex realizations,
+        the complete-generator determinant expansion and uniqueness,
+        padding arguments and universal obstructions.
+    - method: agent
+      framework: "Antigravity"
+      models: ["gemini-4-neon"]
+      tool_setup: >-
+        Human-directed Lean derivation of the power-sum Jacobi–Trudi
+        bridge, Newton recurrences and the weighted Hall pairing.
   notes: >-
     Ordinary Lean kernel reduction is used for the finite inequalities.
     Neither code generation nor external arithmetic supplies proof facts.
@@ -251,9 +362,9 @@ review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex"]
   notes: >-
-    In addition to the development checks, a separate agent reviewed the
-    definitions and statements, tested explicit labelings, recomputed the
-    full order-25 spectrum by Jacobi–Trudi and repeated local multi-kernel
-    verification. Local Comparator runs used the no-sandbox option.
-    No hosted verification, independent human review or source-author
-    endorsement is asserted.
+    The earlier review of the order-25 development checked explicit
+    labelings, recomputed its spectrum and replayed the proofs. The
+    extended selection has local axiom, kernel and statement-mutation
+    checks. Local Comparator runs used the no-sandbox option.
+    No hosted verification of this revision, independent human review
+    or source-author endorsement is asserted.
